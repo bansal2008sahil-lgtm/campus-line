@@ -1,0 +1,244 @@
+/* ===== Campus Line - style.css ===== */
+/* This one file styles all 5 pages */
+
+/* 1. Reset: remove default spacing */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f4f6f9;
+  color: #14161a;
+  line-height: 1.6;
+}
+
+/* 2. Header and navigation */
+header {
+  background-color: white;
+  border-bottom: 1px solid #d5dae3;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: #14161a;
+  text-decoration: none;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #566070;
+  font-weight: bold;
+  padding-bottom: 4px;
+}
+
+nav a:hover {
+  color: #14161a;
+}
+
+/* the page you are currently on */
+nav a.active {
+  color: #14161a;
+  border-bottom: 4px solid #14161a;
+}
+
+/* 3. Banner at the top of each page */
+.banner {
+  background-color: #14161a;
+  color: white;
+  padding: 50px 20px;
+}
+
+.banner h1 {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.banner p {
+  max-width: 600px;
+  font-size: 18px;
+}
+
+/* 4. Main content area */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+.container h2 {
+  margin: 30px 0 15px;
+}
+
+.note {
+  border: 1px dashed #999;
+  padding: 10px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  color: #566070;
+}
+
+/* 5. Cards in a grid */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  border-left: 8px solid #14161a;
+  text-decoration: none;
+  color: #14161a;
+}
+
+.card h3 {
+  margin-bottom: 8px;
+}
+
+.card p {
+  color: #566070;
+}
+
+a.card:hover {
+  background-color: #eef1f6;
+}
+
+/* 6. Stops list (Eat page) */
+.stop {
+  background-color: white;
+  padding: 15px 20px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.stop h3 {
+  font-size: 18px;
+}
+
+.stop p {
+  color: #566070;
+  font-size: 14px;
+}
+
+.price {
+  font-weight: bold;
+}
+
+/* 7. FAQ (details) */
+details {
+  background-color: white;
+  padding: 15px 20px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+
+details p {
+  margin-top: 10px;
+  color: #566070;
+}
+
+/* 8. Route (Travel page) */
+.route {
+  list-style: none;
+  border-left: 6px solid #0d8a45;
+  padding-left: 25px;
+  margin-left: 10px;
+}
+
+.route li {
+  margin-bottom: 20px;
+}
+
+.route strong {
+  display: block;
+  font-size: 18px;
+}
+
+/* 9. Table (Study page) */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+}
+
+th, td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #d5dae3;
+}
+
+th {
+  background-color: #f08a00;
+  color: #1a0f00;
+}
+
+/* 10. Footer */
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #566070;
+  border-top: 1px solid #d5dae3;
+  margin-top: 30px;
+}
+
+/* 11. Each page gets its own colour */
+.eat-page .banner { background-color: #d9283f; }
+.eat-page .card, .eat-page nav a.active { border-color: #d9283f; }
+
+.stay-page .banner { background-color: #1859d1; }
+.stay-page .card, .stay-page nav a.active { border-color: #1859d1; }
+
+.travel-page .banner { background-color: #0d8a45; }
+.travel-page .card, .travel-page nav a.active { border-color: #0d8a45; }
+
+.study-page .banner { background-color: #f08a00; color: #1a0f00; }
+.study-page .card, .study-page nav a.active { border-color: #f08a00; }
+
+/* 12. Mobile layout */
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  nav ul {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .banner h1 {
+    font-size: 30px;
+  }
+
+  .stop {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
